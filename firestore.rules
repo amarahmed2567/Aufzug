@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /importedRows/{rowId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update, delete: if false;
+    }
+    match /importFingerprints/{fingerprintId} {
+      allow create, read: if request.auth != null;
+      allow update, delete: if false;
+    }
+    match /{collectionName}/{documentId} {
+      allow read: if request.auth != null
+        && collectionName in [
+          'customers',
+          'properties',
+          'elevators',
+          'contracts',
+          'maintenanceRecords',
+          'visits',
+          'breakdowns',
+          'projects',
+          'tasks',
+          'warranties',
+          'paymentSchedules',
+          'payments',
+          'invoices',
+          'expenses'
+        ];
+      allow create, update: if request.auth != null
+        && collectionName in [
+          'customers',
+          'properties',
+          'contracts',
+          'importBatches',
+          'maintenanceRecords'
+        ];
+      allow delete: if request.auth != null
+        && collectionName in ['customers', 'properties', 'contracts', 'maintenanceRecords'];
+    }
+  }
+}
