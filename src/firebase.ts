@@ -4,7 +4,7 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const config = {
-  apiKey: import.meta.env.FIREBASE_WEB_API_KEY,
+  apiKey: import.meta.env.BASE_API_KEY,
   authDomain: import.meta.env.FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.FIREBASE_PROJECT_ID,
   storageBucket: import.meta.env.FIREBASE_STORAGE_BUCKET,
